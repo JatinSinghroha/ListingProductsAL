@@ -11,7 +11,7 @@ import SwiftUI
 struct ListingProductsALApp: App {
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            ProductsView(viewModel: ProductsViewModel(service: LoadProductsServiceImpl()))
         }
     }
 }
