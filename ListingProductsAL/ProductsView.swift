@@ -19,11 +19,11 @@ struct ProductsView: View {
     var body: some View {
         NavigationStack {
             ScrollView {
-                if viewModel.isLoading {
-                    ProgressView()
-                } else if viewModel.products.isEmpty {
-                    Text("No Products")
-                } else {
+//                if viewModel.isLoading {
+//                    ProgressView()
+//                } else if viewModel.products.isEmpty {
+//                    Text("No Products")
+//                } else {
                     LazyVGrid(columns: columns, spacing: 15) {
                         ForEach(viewModel.products) { product in
                             VStack {
@@ -36,17 +36,20 @@ struct ProductsView: View {
                                                 .resizable()
                                                 .scaledToFill()
                                         case .failure(_):
-                                            Image(systemName: "")
+                                            Image(systemName: "exclamationmark")
                                         default:
                                             EmptyView()
                                     }
                                 }
+                                .frame(height: 150)
                                 Text(product.title)
                                     .multilineTextAlignment(.center)
                             }
                         }
                     }
-                }
+                    .padding(EdgeInsets(top: 15, leading: 15, bottom: 50, trailing: 15))
+                    .opacity(viewModel.isLoading ? 0.0 : 1.0)
+//                }
             }
             .searchable(text: $viewModel.searchText)
             .overlay {
